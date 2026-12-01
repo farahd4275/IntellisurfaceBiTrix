@@ -29,7 +29,7 @@ const loginCard=document.getElementById('loginCard'),portal=document.getElementB
 let currentUser=null,profile=null,currentLevel=2,selected=new Set(),seatStates=new Map(),bookings=[],refreshTimer=null;
 const positions=[];
 function addSeat(n,x,y){positions.push({n,x,y})}
-[[1,364,178],[2,405,178],[3,448,178],[4,490,178]].forEach(a=>addSeat(...a));
+// Back Counter seats are shown in the supplied map image, but are intentionally not student-bookable.
 [[5,8,576,612,648,684],[13,16,744,780,816,852]].forEach(([first,last,...xs])=>xs.forEach((x,i)=>addSeat(first+i,x,250)));
 [[9,12,576,612,648,684],[17,20,744,780,816,852]].forEach(([first,last,...xs])=>xs.forEach((x,i)=>addSeat(first+i,x,320)));
 [[21,24,576,612,648,684],[29,32,744,780,816,852]].forEach(([first,last,...xs])=>xs.forEach((x,i)=>addSeat(first+i,x,365)));
