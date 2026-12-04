@@ -1,133 +1,502 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIU Library IoT Demo | Admin</title>
+
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#560018; --bg2:#780020; --panel:#fff8e9; --panel2:#fff2dc;
-  --line:#ead8bd; --text:#4d0018; --muted:#765b5d;
-  --burgundy:#790020; --burgundy-light:#97002b; --gold:#e6bd52;
-  --green:#22a447; --yellow:#e5a900; --red:#c62828; --orange:#e66a18;
+  --bg:#560018;
+  --panel:#fff8e9;
+  --line:#ead8bd;
+  --text:#4d0018;
+  --muted:#765b5d;
+  --burgundy:#790020;
+  --gold:#e6bd52;
+  --green:#22a447;
+  --yellow:#e5a900;
+  --red:#c62828;
+  --orange:#e66a18;
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-background:linear-gradient(135deg,#800020 0%,#690019 55%,#520015 100%)}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#800020 0%,#690019 55%,#520015 100%);
+}
 .wrap{max-width:1120px;margin:auto;padding:28px 18px 50px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:16px;margin-bottom:24px
+}
 .brand{display:flex;align-items:center;gap:13px}
-.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#790020;border:1px solid var(--gold);color:var(--gold);font-size:24px;box-shadow:0 8px 24px #30000f55}
+.logo{
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:14px;background:#790020;
+  border:1px solid var(--gold);color:var(--gold);
+  font-size:24px;box-shadow:0 8px 24px #30000f55
+}
 h1{font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:.035em}
 .sub{color:#f3dcae;font-size:13px;margin-top:4px}
-.pill{border:1px solid var(--gold);color:#ffe7a2;background:#6d001d;border-radius:999px;padding:8px 12px;font-size:12px;white-space:nowrap}
-.notice{padding:14px 16px;border:1px solid #d9b95e;background:#fff0d2;color:#6b001c;border-radius:13px;font-size:13px;line-height:1.55;margin-bottom:20px}
+.pill{
+  border:1px solid var(--gold);color:#ffe7a2;
+  background:#6d001d;border-radius:999px;
+  padding:8px 12px;font-size:12px
+}
+.notice{
+  padding:14px 16px;border:1px solid #d9b95e;
+  background:#fff0d2;color:#6b001c;border-radius:13px;
+  font-size:13px;line-height:1.55;margin-bottom:20px
+}
 .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
-.card{background:#fff8e9;border:1px solid #e8d6b8;border-radius:22px;padding:22px;color:#590018;box-shadow:0 16px 40px #30000f33}
+.card{
+  background:#fff8e9;border:1px solid #e8d6b8;
+  border-radius:22px;padding:22px;color:#590018;
+  box-shadow:0 16px 40px #30000f33
+}
 .card h2{font-size:16px;margin:0 0 16px;color:#790020}
 .meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
-.tag{color:#6b001c;background:#fff0d2;border:1px solid #e8d4ad;border-radius:9px;padding:7px 10px;font-size:12px}
-.status{display:flex;align-items:center;gap:12px;border-radius:14px;padding:15px;background:#fffdf7;border:1px solid #ead8bd;margin-bottom:17px}
-.dot{width:13px;height:13px;border-radius:50%;background:var(--green);box-shadow:0 0 15px currentColor}
+.tag{
+  color:#6b001c;background:#fff0d2;
+  border:1px solid #e8d4ad;border-radius:9px;
+  padding:7px 10px;font-size:12px
+}
+.status{
+  display:flex;align-items:center;gap:12px;
+  border-radius:14px;padding:15px;background:#fffdf7;
+  border:1px solid #ead8bd;margin-bottom:17px
+}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--green)}
 .status-name{font-size:22px;font-weight:800;letter-spacing:.04em}
 .status-hint{color:#765b5d;font-size:12px;margin-top:3px}
+.pin-area{
+  background:#fffdf7;border:1px solid var(--line);
+  padding:15px;border-radius:14px;margin-bottom:17px
+}
+.pin-area label{display:block;font-weight:800;font-size:13px;margin-bottom:8px}
+input{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid #cdbb9e;background:white;
+  color:#4d0018;font-size:16px;outline:none
+}
+input:focus{border-color:#97002b;box-shadow:0 0 0 3px #97002b22}
+.pin-help{font-size:11px;color:var(--muted);margin-top:7px}
 .buttons{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-button{border:1px solid #d8b34d;border-radius:12px;padding:14px 12px;color:#17090f;font-weight:800;cursor:pointer;transition:transform .12s,filter .12s;box-shadow:0 3px 0 #b88b2e}
-button:hover{transform:translateY(-1px);filter:brightness(1.08)}
-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.available{background:var(--green)}.reserved{background:var(--yellow)}.occupied{background:var(--red);color:#fff}.malfunction{background:var(--orange);color:#fff}
+button{
+  border:1px solid #d8b34d;border-radius:12px;
+  padding:14px 12px;color:#17090f;font-weight:800;
+  cursor:pointer;transition:transform .12s,filter .12s;
+  box-shadow:0 3px 0 #b88b2e
+}
+button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button:focus-visible{outline:3px solid #97002b;outline-offset:3px}
+.available{background:var(--green)}
+.reserved{background:var(--yellow)}
+.occupied{background:var(--red);color:white}
+.malfunction{background:var(--orange);color:white}
 .button-caption{display:block;font-size:10px;font-weight:600;opacity:.85;margin-top:4px}
-.oled{background:#170b0d;border:8px solid #e6bd52;border-radius:16px;padding:18px 12px;max-width:340px;margin:0 auto;box-shadow:inset 0 0 22px #000,0 8px 20px #0004;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#8bff9b}
-.oled-top{font-size:12px;letter-spacing:.12em;margin-bottom:13px}.oled-seat{font-size:23px;font-weight:800;margin-bottom:7px}.oled-status{font-size:17px;font-weight:800;min-height:24px}.oled-bottom{font-size:10px;margin-top:14px;color:#7ccf89}
+.oled{
+  background:#170b0d;border:8px solid #e6bd52;
+  border-radius:16px;padding:18px 12px;max-width:340px;
+  margin:0 auto;box-shadow:inset 0 0 22px #000,0 8px 20px #0004;
+  text-align:center;font-family:ui-monospace,monospace;color:#8bff9b
+}
+.oled-top{font-size:12px;letter-spacing:.12em;margin-bottom:13px}
+.oled-seat{font-size:23px;font-weight:800;margin-bottom:7px}
+.oled-status{font-size:17px;font-weight:800;min-height:24px}
+.oled-bottom{font-size:10px;margin-top:14px;color:#7ccf89}
 .leds{display:flex;justify-content:center;gap:24px;margin-top:19px}
 .led{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 .bulb{width:22px;height:22px;border-radius:50%;background:#e9dfd3;border:2px solid #cdbb9e}
-.bulb.on.green{background:var(--green);box-shadow:0 0 15px var(--green);border-color:#a7f3d0}
-.bulb.on.yellow{background:var(--yellow);box-shadow:0 0 15px var(--yellow);border-color:#fef08a}
-.bulb.on.red{background:var(--red);box-shadow:0 0 15px var(--red);border-color:#fecaca}
+.bulb.on.green{background:var(--green);box-shadow:0 0 15px var(--green)}
+.bulb.on.yellow{background:var(--yellow);box-shadow:0 0 15px var(--yellow)}
+.bulb.on.red{background:var(--red);box-shadow:0 0 15px var(--red)}
 .foot{color:#765b5d;font-size:12px;line-height:1.6;margin-top:16px}
-.log{margin-top:18px;border-top:1px solid #ead8bd;padding-top:14px;color:#765b5d;font-size:12px;min-height:38px}
+.log{
+  margin-top:18px;border-top:1px solid #ead8bd;
+  padding-top:14px;color:#765b5d;font-size:12px;
+  line-height:1.5;min-height:38px
+}
 .wide{grid-column:1/-1}
-@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:760px){
+  header{align-items:flex-start;flex-direction:column}
+  .grid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+}
 </style>
 </head>
+
 <body>
 <main class="wrap">
+
 <header>
   <div class="brand">
     <div class="logo" aria-hidden="true">⌁</div>
-    <div><h1>AIU LIBRARY IoT DEMO</h1><div class="sub">Admin Demonstration Panel · IntellisurfaceBiTrix</div></div>
+    <div>
+      <h1>AIU LIBRARY IoT DEMO</h1>
+      <div class="sub">Admin Demonstration Panel · IntellisurfaceBiTrix</div>
+    </div>
   </div>
-  <div class="pill">PREVIEW MODE · LOCAL ONLY</div>
+  <div class="pill">ESP32 · SUPABASE CONNECTED</div>
 </header>
 
-<div class="notice"><strong>Security Notice:</strong> This is an interface preview only. The buttons change the display on this page only; they do not send commands to Supabase or the ESP32. Never place a device token or service-role key in this HTML file.</div>
+<div class="notice">
+  <strong>AIU Library IoT Demonstration:</strong>
+  Gunakan Admin PIN untuk menghantar perubahan status kerusi
+  R1-S001 kepada Supabase. ESP32 akan membaca status terkini
+  dan mengemas kini OLED serta LED.
+</div>
 
 <section class="grid">
+
   <article class="card">
     <h2>Seat Status Control</h2>
+
     <div class="meta">
-      <span class="tag">SEAT: R1-S001</span><span class="tag">LEVEL: 2</span><span class="tag">DEVICE: ESP32 · Wi-Fi</span>
+      <span class="tag">SEAT: R1-S001</span>
+      <span class="tag">LEVEL: 2</span>
+      <span class="tag">DEVICE: ESP32 · Wi-Fi</span>
     </div>
+
     <div class="status" aria-live="polite">
       <span class="dot" id="statusDot"></span>
-      <div><div class="status-name" id="statusName">AVAILABLE</div><div class="status-hint" id="statusHint">Seat is available for the demonstration.</div></div>
+      <div>
+        <div class="status-name" id="statusName">MALFUNCTION</div>
+        <div class="status-hint" id="statusHint">
+          Waiting for status update.
+        </div>
+      </div>
     </div>
+
+    <div class="pin-area">
+      <label for="adminPin">ADMIN PIN</label>
+      <input
+        id="adminPin"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="32"
+        placeholder="Enter your Admin PIN"
+      >
+      <div class="pin-help">
+        PIN akan disahkan oleh Supabase apabila status dihantar.
+        PIN tidak disimpan dalam halaman ini.
+      </div>
+    </div>
+
     <div class="buttons">
-      <button class="available" data-status="available">AVAILABLE<span class="button-caption">Green LED</span></button>
-      <button class="reserved" data-status="reserved">RESERVED<span class="button-caption">Yellow LED</span></button>
-      <button class="occupied" data-status="occupied">OCCUPIED<span class="button-caption">Red LED</span></button>
-      <button class="malfunction" data-status="malfunction">MALFUNCTION<span class="button-caption">All LEDs ON</span></button>
+      <button class="available" data-status="available" disabled>
+        AVAILABLE
+        <span class="button-caption">Green LED</span>
+      </button>
+
+      <button class="reserved" data-status="reserved" disabled>
+        RESERVED
+        <span class="button-caption">Yellow LED</span>
+      </button>
+
+      <button class="occupied" data-status="occupied" disabled>
+        OCCUPIED
+        <span class="button-caption">Red LED</span>
+      </button>
+
+      <button class="malfunction" data-status="malfunction" disabled>
+        MALFUNCTION
+        <span class="button-caption">All LEDs ON</span>
+      </button>
     </div>
-    <div class="log" id="log" role="status">Waiting for a demo status selection…</div>
+
+    <div class="log" id="log" role="status" aria-live="polite">
+      Enter Admin PIN to enable the demonstration controls.
+    </div>
   </article>
 
   <article class="card">
     <h2>Hardware Display Simulation</h2>
+
     <div class="oled">
-      <div class="oled-top">AIU LIBRARY IoT</div><div class="oled-seat">R1-S001</div>
-      <div class="oled-status" id="oledStatus">AVAILABLE</div><div class="oled-bottom">LEVEL 2 · DEMO PREVIEW</div>
+      <div class="oled-top">AIU LIBRARY IoT</div>
+      <div class="oled-seat">R1-S001</div>
+      <div class="oled-status" id="oledStatus">MALFUNCTION</div>
+      <div class="oled-bottom">LEVEL 2 · DEMO PREVIEW</div>
     </div>
+
     <div class="leds">
-      <div class="led"><span class="bulb on green" id="ledGreen"></span>GREEN</div>
-      <div class="led"><span class="bulb" id="ledYellow"></span>YELLOW</div>
-      <div class="led"><span class="bulb" id="ledRed"></span>RED</div>
+      <div class="led">
+        <span class="bulb" id="ledGreen"></span>GREEN
+      </div>
+      <div class="led">
+        <span class="bulb" id="ledYellow"></span>YELLOW
+      </div>
+      <div class="led">
+        <span class="bulb on red" id="ledRed"></span>RED
+      </div>
     </div>
-    <p class="foot">This preview represents the output that will be sent to the OLED and ESP32 LEDs once the secure backend connection is configured.</p>
+
+    <p class="foot">
+      This is a browser-side hardware preview. The actual OLED and
+      ESP32 LEDs update when the ESP32 successfully retrieves the
+      latest status from Supabase.
+    </p>
   </article>
 
   <article class="card wide">
     <h2>Demonstration Information</h2>
+
     <div class="meta">
-      <span class="tag">Demo Database: iot_demo_seats</span>
-      <span class="tag">Edge Function: aiu-iot-demo-control</span>
+      <span class="tag">Database: iot_demo_seats</span>
+      <span class="tag">Admin Function: aiu-iot-demo-admin</span>
+      <span class="tag">Device Function: aiu-iot-demo-device</span>
       <span class="tag">Test Seat: R1-S001</span>
     </div>
-    <p class="foot">This page is isolated from the Student Portal, the original Admin Portal, and the live reservation tables. The next integration step requires server-side Admin session verification and a separate read-only status channel for the ESP32. Secret tokens must be stored only on the server or the device, never in this HTML file.</p>
+
+    <p class="foot">
+      This demonstration is isolated from the Student Portal,
+      original Admin Portal and live reservation tables.
+      Device tokens and service-role keys are never placed in
+      this HTML file.
+    </p>
   </article>
+
 </section>
 </main>
+
 <script>
-const states={
-  available:{label:"AVAILABLE",hint:"Seat is available for the demonstration.",color:"#22c55e",leds:["green"]},
-  reserved:{label:"RESERVED",hint:"Seat is reserved in the demonstration.",color:"#eab308",leds:["yellow"]},
-  occupied:{label:"OCCUPIED",hint:"Seat is currently occupied in the demonstration.",color:"#ef4444",leds:["red"]},
-  malfunction:{label:"MALFUNCTION",hint:"Device malfunction alert simulation.",color:"#f97316",leds:["green","yellow","red"]}
+"use strict";
+
+// =============================================
+// SUPABASE CONFIGURATION
+// =============================================
+
+const SUPABASE_URL =
+  "https://qtjrpvimjsdfbcdhqgze.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_2mJHlz1S0Obx8m34xw1RyQ_lT3RFS2B";
+
+const ADMIN_FUNCTION =
+  SUPABASE_URL + "/functions/v1/aiu-iot-demo-admin";
+
+const SEAT_CODE = "R1-S001";
+
+// =============================================
+// STATUS CONFIGURATION
+// =============================================
+
+const states = {
+  available: {
+    label: "AVAILABLE",
+    hint: "Seat is available for the demonstration.",
+    color: "#22a447",
+    leds: ["green"]
+  },
+
+  reserved: {
+    label: "RESERVED",
+    hint: "Seat is reserved in the demonstration.",
+    color: "#e5a900",
+    leds: ["yellow"]
+  },
+
+  occupied: {
+    label: "OCCUPIED",
+    hint: "Seat is currently occupied.",
+    color: "#c62828",
+    leds: ["red"]
+  },
+
+  malfunction: {
+    label: "MALFUNCTION",
+    hint: "Device malfunction alert simulation.",
+    color: "#e66a18",
+    leds: ["green", "yellow", "red"]
+  }
 };
-function setPreviewStatus(key){
-  const state=states[key];if(!state)return;
-  document.getElementById("statusName").textContent=state.label;
-  document.getElementById("oledStatus").textContent=state.label;
-  document.getElementById("statusHint").textContent=state.hint;
-  const dot=document.getElementById("statusDot");dot.style.background=state.color;dot.style.color=state.color;
-  document.getElementById("log").textContent=`Local preview changed to ${state.label}. No data was sent.`;
-  ["green","yellow","red"].forEach(name=>{
-    const bulb=document.getElementById("led"+name[0].toUpperCase()+name.slice(1));
-    bulb.className="bulb"+(state.leds.includes(name)?` on ${name}`:"");
+
+// =============================================
+// PAGE ELEMENTS
+// =============================================
+
+const pinInput = document.getElementById("adminPin");
+const buttons = document.querySelectorAll("button[data-status]");
+const logElement = document.getElementById("log");
+
+let isSending = false;
+
+// =============================================
+// ENABLE CONTROLS WHEN PIN IS ENTERED
+// =============================================
+
+pinInput.addEventListener("input", function () {
+  const hasPin = pinInput.value.trim().length > 0;
+
+  buttons.forEach(function (button) {
+    button.disabled = !hasPin || isSending;
+  });
+
+  if (hasPin) {
+    logElement.textContent =
+      "PIN entered. Select a seat status to submit.";
+  } else {
+    logElement.textContent =
+      "Enter Admin PIN to enable the demonstration controls.";
+  }
+});
+
+// =============================================
+// UPDATE BROWSER PREVIEW
+// =============================================
+
+function setPreviewStatus(key) {
+  const state = states[key];
+
+  if (!state) return;
+
+  document.getElementById("statusName").textContent =
+    state.label;
+
+  document.getElementById("oledStatus").textContent =
+    state.label;
+
+  document.getElementById("statusHint").textContent =
+    state.hint;
+
+  const dot = document.getElementById("statusDot");
+
+  dot.style.background = state.color;
+  dot.style.boxShadow = "0 0 15px " + state.color;
+
+  ["green", "yellow", "red"].forEach(function (name) {
+    const bulb = document.getElementById(
+      "led" + name.charAt(0).toUpperCase() + name.slice(1)
+    );
+
+    bulb.className =
+      "bulb" + (
+        state.leds.includes(name) ? " on " + name : ""
+      );
   });
 }
-document.querySelectorAll("button[data-status]").forEach(button=>button.addEventListener("click",()=>setPreviewStatus(button.dataset.status)));
+
+// =============================================
+// SEND STATUS TO SUPABASE
+// =============================================
+
+async function sendStatus(status) {
+
+  const pin = pinInput.value.trim();
+
+  if (!pin) {
+    logElement.textContent = "Please enter Admin PIN first.";
+    pinInput.focus();
+    return;
+  }
+
+  if (!states[status]) {
+    logElement.textContent = "Invalid status.";
+    return;
+  }
+
+  if (isSending) return;
+
+  isSending = true;
+
+  buttons.forEach(function (button) {
+    button.disabled = true;
+  });
+
+  logElement.textContent =
+    "Sending " + status.toUpperCase() + " to Supabase...";
+
+  try {
+
+    const response = await fetch(ADMIN_FUNCTION, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY
+      },
+
+      body: JSON.stringify({
+        action: "set_status",
+        pin: pin,
+        status: status,
+        seat_code: SEAT_CODE
+      })
+    });
+
+    const responseText = await response.text();
+
+    let result = {};
+
+    try {
+      result = responseText ? JSON.parse(responseText) : {};
+    } catch (parseError) {
+      throw new Error(
+        "Invalid server response: " + responseText.slice(0, 250)
+      );
+    }
+
+    if (!response.ok || result.success === false) {
+
+      const message =
+        result.error ||
+        result.message ||
+        ("HTTP " + response.status);
+
+      throw new Error(message);
+    }
+
+    // Change browser preview only after server accepts request.
+    setPreviewStatus(status);
+
+    logElement.textContent =
+      "SUCCESS: " + status.toUpperCase() +
+      " sent to Supabase for " + SEAT_CODE +
+      ". ESP32 will retrieve the new status.";
+
+  } catch (error) {
+
+    console.error("AIU IoT Admin Error:", error);
+
+    logElement.textContent =
+      "ERROR: " + error.message +
+      ". Check PIN, Supabase function and connection.";
+
+  } finally {
+
+    isSending = false;
+
+    const hasPin = pinInput.value.trim().length > 0;
+
+    buttons.forEach(function (button) {
+      button.disabled = !hasPin;
+    });
+  }
+}
+
+// =============================================
+// STATUS BUTTON EVENTS
+// =============================================
+
+buttons.forEach(function (button) {
+
+  button.addEventListener("click", function () {
+
+    const selectedStatus = button.dataset.status;
+
+    sendStatus(selectedStatus);
+
+  });
+
+});
+
 </script>
 </body>
 </html>
